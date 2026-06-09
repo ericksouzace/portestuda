@@ -15,7 +15,7 @@ export const Route = createFileRoute("/topico/$id")({
       ],
     };
   },
-  loader: ({ params }) => {
+  loader: ({ params }): { topic: Topic } => {
     const t = TOPICS.find((x) => x.id === params.id);
     if (!t) throw notFound();
     return { topic: t };
@@ -239,5 +239,3 @@ function Flashcards({ cards }: { cards: { front: string; back: string }[] }) {
   );
 }
 
-// memoization not needed but typed helper exported in case
-export const __memo = useMemo;
