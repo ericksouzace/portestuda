@@ -37,7 +37,7 @@ const TABS: { id: Tab; label: string }[] = [
 ];
 
 function TopicPage() {
-  const { topic } = Route.useLoaderData();
+  const { topic } = Route.useLoaderData() as { topic: Topic };
   const router = useRouter();
   const [tab, setTab] = useState<Tab>("resumo");
 
