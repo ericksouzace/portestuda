@@ -50,20 +50,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "width=device-width, initial-scale=1, viewport-fit=cover",
       },
       { name: "theme-color", content: "#f8f2df" },
-      { title: "PortEstuda" },
+      { title: "PortOrtJrd" },
       {
         name: "description",
         content:
           "Estudo rápido e fiel ao slide de Português Jurídico. Resumos, flashcards, questões e simulado.",
       },
-      { property: "og:title", content: "PortEstuda" },
+      { property: "og:title", content: "PortOrtJrd" },
       {
         property: "og:description",
         content:
           "Estudo rápido e fiel ao slide de Português Jurídico. Resumos, flashcards, questões e simulado.",
       },
       { property: "og:type", content: "website" },
-      { name: "twitter:title", content: "PortEstuda" },
+      { name: "twitter:title", content: "PortOrtJrd" },
       {
         name: "twitter:description",
         content:
@@ -80,6 +80,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/6ac6943d-0425-4205-a32d-b1d078e9aa3b",
       },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "description", content: "Jurídico Flash: PWA para estudar Português Jurídico com base em um único PDF." },
+      { property: "og:description", content: "Jurídico Flash: PWA para estudar Português Jurídico com base em um único PDF." },
+      { name: "twitter:description", content: "Jurídico Flash: PWA para estudar Português Jurídico com base em um único PDF." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/331efc01-afc7-470b-94f9-50568a815999/id-preview-711b4bba--bd898cc8-abd0-4754-b82a-2fb3e9d74cf6.lovable.app-1781039489156.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/331efc01-afc7-470b-94f9-50568a815999/id-preview-711b4bba--bd898cc8-abd0-4754-b82a-2fb3e9d74cf6.lovable.app-1781039489156.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
