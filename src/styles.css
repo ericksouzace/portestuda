@@ -29,72 +29,232 @@
 
 :root {
   --radius: 1rem;
-  --background: oklch(0.18 0.04 265);
-  --foreground: oklch(0.97 0.01 250);
-  --card: oklch(0.23 0.045 265);
-  --card-foreground: oklch(0.97 0.01 250);
-  --muted: oklch(0.28 0.04 265);
-  --muted-foreground: oklch(0.75 0.02 260);
-  --primary: oklch(0.78 0.14 220);
-  --primary-foreground: oklch(0.15 0.04 265);
-  --accent: oklch(0.82 0.13 200);
-  --accent-foreground: oklch(0.15 0.04 265);
-  --gold: oklch(0.83 0.14 85);
-  --success: oklch(0.74 0.16 150);
-  --danger: oklch(0.68 0.22 25);
-  --border: oklch(0.32 0.04 265);
-  --ring: oklch(0.78 0.14 220);
 
-  --gradient-app: radial-gradient(1200px 600px at 0% -10%, oklch(0.32 0.1 240 / 0.6), transparent 60%),
-                  radial-gradient(900px 500px at 100% 0%, oklch(0.3 0.09 200 / 0.5), transparent 60%),
-                  linear-gradient(180deg, oklch(0.16 0.04 265), oklch(0.12 0.04 265));
-  --gradient-card: linear-gradient(160deg, oklch(0.26 0.05 250 / 0.85), oklch(0.20 0.05 270 / 0.85));
-  --gradient-gold: linear-gradient(135deg, oklch(0.88 0.14 90), oklch(0.78 0.16 60));
-  --shadow-elev: 0 10px 30px -10px oklch(0 0 0 / 0.5), 0 2px 8px oklch(0 0 0 / 0.25);
+  --background: oklch(0.985 0.018 92);
+  --foreground: oklch(0.24 0.035 255);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.035 255);
+  --muted: oklch(0.94 0.025 92);
+  --muted-foreground: oklch(0.47 0.035 255);
+  --primary: oklch(0.47 0.13 35);
+  --primary-foreground: oklch(0.99 0.01 90);
+  --accent: oklch(0.74 0.12 82);
+  --accent-foreground: oklch(0.25 0.04 255);
+  --gold: oklch(0.66 0.15 75);
+  --success: oklch(0.58 0.15 145);
+  --danger: oklch(0.58 0.2 25);
+  --border: oklch(0.86 0.035 88);
+  --ring: oklch(0.62 0.15 55);
+
+  --ink: oklch(0.25 0.055 255);
+  --paper: oklch(0.995 0.012 90);
+  --paper-soft: oklch(0.965 0.025 90);
+  --marker: oklch(0.89 0.11 90);
+  --red-pen: oklch(0.53 0.16 30);
+
+  --gradient-app:
+    radial-gradient(900px 420px at -10% -15%, oklch(0.91 0.09 80 / 0.65), transparent 62%),
+    radial-gradient(760px 380px at 110% 0%, oklch(0.90 0.065 35 / 0.45), transparent 60%),
+    linear-gradient(180deg, oklch(0.99 0.018 92), oklch(0.955 0.024 88));
+
+  --gradient-card:
+    linear-gradient(180deg, oklch(1 0 0 / 0.94), oklch(0.985 0.015 92 / 0.96));
+
+  --gradient-gold:
+    linear-gradient(135deg, oklch(0.88 0.14 92), oklch(0.73 0.14 62));
+
+  --shadow-elev:
+    0 14px 35px -22px oklch(0.32 0.06 70 / 0.45),
+    0 2px 10px oklch(0.32 0.05 70 / 0.10);
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
-  html, body { background: var(--gradient-app); color: var(--color-foreground); min-height: 100dvh; }
-  body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; -webkit-font-smoothing: antialiased; }
-  h1,h2,h3 { font-family: "Georgia", "Times New Roman", serif; letter-spacing: -0.01em; }
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    background: var(--gradient-app);
+    color: var(--color-foreground);
+    min-height: 100dvh;
+  }
+
+  body {
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(transparent 31px, oklch(0.86 0.035 88 / 0.45) 32px),
+      linear-gradient(90deg, transparent 31px, oklch(0.92 0.028 88 / 0.35) 32px);
+    background-size: 32px 32px;
+    mask-image: linear-gradient(180deg, black, transparent 78%);
+    opacity: 0.32;
+  }
+
+  body::after {
+    content: "§";
+    position: fixed;
+    right: -1rem;
+    bottom: 2rem;
+    pointer-events: none;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 12rem;
+    line-height: 1;
+    color: oklch(0.76 0.11 75 / 0.12);
+    transform: rotate(-9deg);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Georgia", "Times New Roman", serif;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--marker) 60%, white);
+    color: var(--ink);
+  }
 }
 
 @layer utilities {
   .card-glass {
     background: var(--gradient-card);
-    border: 1px solid color-mix(in oklab, var(--gold) 15%, transparent);
+    border: 1px solid color-mix(in oklab, var(--gold) 24%, var(--border));
     box-shadow: var(--shadow-elev);
     backdrop-filter: blur(6px);
   }
-  .text-gold { color: var(--gold); }
-  .bg-gold { background: var(--gradient-gold); color: oklch(0.18 0.04 265); }
-  .ring-gold { box-shadow: 0 0 0 1px color-mix(in oklab, var(--gold) 35%, transparent); }
+
+  .text-gold {
+    color: var(--red-pen);
+  }
+
+  .bg-gold {
+    background: var(--gradient-gold);
+    color: var(--ink);
+  }
+
+  .ring-gold {
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--gold) 42%, transparent);
+  }
+
   .btn-primary {
-    background: linear-gradient(135deg, var(--primary), var(--accent));
+    background: linear-gradient(135deg, var(--primary), oklch(0.61 0.15 48));
     color: var(--primary-foreground);
-    font-weight: 600;
+    font-weight: 700;
     padding: 0.75rem 1.1rem;
     border-radius: 0.85rem;
-    transition: transform .15s ease, box-shadow .15s ease, filter .2s ease;
-    box-shadow: 0 8px 20px -8px color-mix(in oklab, var(--primary) 50%, transparent);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.2s ease;
+    box-shadow: 0 10px 22px -14px color-mix(in oklab, var(--primary) 68%, transparent);
   }
-  .btn-primary:active { transform: translateY(1px) scale(.99); }
-  .btn-primary:hover { filter: brightness(1.05); }
+
+  .btn-primary:active {
+    transform: translateY(1px) scale(0.99);
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.04);
+  }
+
   .btn-ghost {
-    background: oklch(1 0 0 / 0.04);
+    background: oklch(1 0 0 / 0.74);
     border: 1px solid var(--border);
     color: var(--foreground);
     padding: 0.6rem 0.95rem;
     border-radius: 0.85rem;
   }
+
   .chip {
-    display: inline-flex; align-items: center; gap: .3rem;
-    padding: .2rem .55rem; border-radius: 999px;
-    background: oklch(1 0 0 / 0.06);
-    border: 1px solid var(--border);
-    font-size: .72rem; color: var(--muted-foreground);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem 0.62rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--marker) 28%, white);
+    border: 1px solid color-mix(in oklab, var(--gold) 25%, var(--border));
+    font-size: 0.72rem;
+    color: color-mix(in oklab, var(--ink) 72%, var(--muted-foreground));
+    font-weight: 650;
   }
-  .progress-bar { height: 6px; border-radius: 999px; background: oklch(1 0 0 / 0.08); overflow: hidden; }
-  .progress-fill { height: 100%; background: var(--gradient-gold); transition: width .4s ease; }
+
+  .progress-bar {
+    height: 7px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--border) 68%, white);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--gradient-gold);
+    transition: width 0.4s ease;
+  }
+
+  .study-hero {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .study-hero::after {
+    content: "Aa";
+    position: absolute;
+    right: 1rem;
+    top: 0.25rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 4.8rem;
+    line-height: 1;
+    color: oklch(0.75 0.13 75 / 0.16);
+    pointer-events: none;
+  }
+
+  .summary-card {
+    background:
+      linear-gradient(90deg, color-mix(in oklab, var(--red-pen) 75%, white) 0 4px, transparent 4px),
+      var(--gradient-card);
+  }
+
+  .method-grid {
+    counter-reset: method;
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .method-step {
+    counter-increment: method;
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: 0.75rem;
+    align-items: start;
+    padding: 0.85rem;
+    border-radius: 1rem;
+    background: color-mix(in oklab, var(--paper-soft) 72%, white);
+    border: 1px solid color-mix(in oklab, var(--gold) 18%, var(--border));
+  }
+
+  .method-step::before {
+    content: counter(method);
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    background: var(--gradient-gold);
+    color: var(--ink);
+    font-weight: 800;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+
+  .summary-list li {
+    padding: 0.1rem 0 0.55rem 0;
+  }
 }
