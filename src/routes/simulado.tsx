@@ -37,7 +37,7 @@ function SimuladoPage() {
   }
 
   function finish() {
-    const correct = answers.reduce((acc, a, i) => acc + (a === questions[i].answer ? 1 : 0), 0);
+    const correct = answers.reduce<number>((acc, a, i) => acc + (a === questions[i].answer ? 1 : 0), 0);
     const wrong = answers
       .map((a, i) => ({ qIndex: i, topicId: questions[i].topicId, ok: a === questions[i].answer }))
       .filter((x) => !x.ok)

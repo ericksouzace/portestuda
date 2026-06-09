@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import type { Topic } from "@/data/content";
 import { TOPICS, type Question } from "@/data/content";
 import { storage } from "@/lib/storage";
 
