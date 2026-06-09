@@ -29,10 +29,6 @@ export function registerPWA() {
   }
 
   window.addEventListener("load", () => {
-    import("virtual:pwa-register")
-      .then(({ registerSW }) => {
-        registerSW({ immediate: true });
-      })
-      .catch(() => {});
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
   });
 }
